@@ -54,7 +54,8 @@ public class OrderMetricsTest {
 
     @Test
     public void testUniqueCities() {
-        List<String> cities = OrderMetrics.uniqueCities(orders);
+        OrderMetrics metrics = new OrderMetrics(orders);
+        List<String> cities = metrics.uniqueCities();
         assertTrue(cities.contains("New York"));
         assertTrue(cities.contains("Los Angeles"));
         assertEquals(2, cities.size());
@@ -62,26 +63,30 @@ public class OrderMetricsTest {
 
     @Test
     public void testTotalIncomeCompletedOrders() {
-        double income = OrderMetrics.totalIncomeCompletedOrders(orders);
+        OrderMetrics metrics = new OrderMetrics(orders);
+        double income = metrics.totalIncomeCompletedOrders();
         assertEquals(5090.0, income, 0.001);
     }
 
     @Test
     public void testMostPopularProduct() {
-        Optional<String> product = OrderMetrics.mostPopularProduct(orders);
+        OrderMetrics metrics = new OrderMetrics(orders);
+        Optional<String> product = metrics.mostPopularProduct();
         assertTrue(product.isPresent());
         assertEquals("Laptop", product.get());
     }
 
     @Test
     public void testAverageCheckDeliveredOrders() {
-        double avgCheck = OrderMetrics.averageCheckDeliveredOrders(orders);
+        OrderMetrics metrics = new OrderMetrics(orders);
+        double avgCheck = metrics.averageCheckDeliveredOrders();
         assertEquals(848.333, avgCheck, 0.001);
     }
 
     @Test
     public void testCustomersWithMoreThanFiveOrders() {
-        List<Customer> customers = OrderMetrics.customersWithMoreThanFiveOrders(orders);
+        OrderMetrics metrics = new OrderMetrics(orders);
+        List<Customer> customers = metrics.customersWithMoreThanFiveOrders();
         assertEquals(1, customers.size());
         assertEquals(customer1, customers.get(0));
     }

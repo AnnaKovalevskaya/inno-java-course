@@ -10,14 +10,19 @@ import java.util.stream.Collectors;
 
 public class OrderMetrics {
 
-    public static List<String> uniqueCities(List<Order> orders) {
+    private final List<Order> orders;
+    public OrderMetrics(List<Order> orders) {
+        this.orders = orders;
+    }
+
+    public List<String> uniqueCities() {
         return orders.stream()
                 .map(order -> order.getCustomer().getCity())
                 .distinct()
                 .collect(Collectors.toList());
     }
 
-    public static double totalIncomeCompletedOrders(List<Order> orders) {
+    public double totalIncomeCompletedOrders() {
         return orders.stream()
                 .filter(order -> order.getStatus() == OrderStatus.DELIVERED)
                 .flatMap(order -> order.getItems().stream())
@@ -25,7 +30,7 @@ public class OrderMetrics {
                 .sum();
     }
 
-    public static Optional<String> mostPopularProduct(List<Order> orders) {
+    public Optional<String> mostPopularProduct() {
         return orders.stream()
                 .flatMap(order -> order.getItems().stream())
                 .collect(Collectors.groupingBy(OrderItem::getProductName, Collectors.summingInt(OrderItem::getQuantity)))
@@ -34,7 +39,7 @@ public class OrderMetrics {
                 .map(Map.Entry::getKey);
     }
 
-    public static double averageCheckDeliveredOrders(List<Order> orders) {
+    public double averageCheckDeliveredOrders() {
         return orders.stream()
                 .filter(order -> order.getStatus() == OrderStatus.DELIVERED)
                 .mapToDouble(order -> order.getItems().stream()
@@ -44,7 +49,7 @@ public class OrderMetrics {
                 .orElse(0.0);
     }
 
-    public static List<Customer> customersWithMoreThanFiveOrders(List<Order> orders) {
+    public List<Customer> customersWithMoreThanFiveOrders() {
         return orders.stream()
                 .filter(order -> order.getStatus() == OrderStatus.DELIVERED)
                 .collect(Collectors.groupingBy(Order::getCustomer, Collectors.counting()))

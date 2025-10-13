@@ -3,10 +3,10 @@ package com.innowise.demo.model;
 import java.util.Objects;
 
 public class OrderItem {
-    private String productName;
-    private int quantity;
-    private double price;
-    private Category category;
+    private final String productName;
+    private final int quantity;
+    private final double price;
+    private final Category category;
 
     public OrderItem(String productName, int quantity, double price, Category category) {
         this.productName = productName;
